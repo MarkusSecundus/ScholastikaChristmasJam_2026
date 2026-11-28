@@ -82,7 +82,7 @@ public class HookController : MonoBehaviour
             {
                 segment.connectedBody = Chain.ChainRoot;
                 segment.autoConfigureConnectedAnchor = false;
-                segment.connectedAnchor = Vector2.zero; // TODO: figure out why this has to be here!!!
+                segment.connectedAnchor = Chain.ChainRoot.transform.GlobalToLocal(Chain.ChainRootPosition.position); // TODO: figure out why this has to be here!!!
 
                 var segmentScript = segment.GetComponent<HookSegment>();
                 for(float progress = 0; progress <= 1.0f; progress += PullOut.Speed_SegmentsPerSecond * Time.deltaTime)
