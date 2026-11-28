@@ -19,7 +19,7 @@ public class HookSegment : MonoBehaviour
 
 	public void SetHiddenProgress(float progress)
 	{
-		mask.gameObject.SetActive(true);
+		mask.gameObject.SetActive(progress > 0);
 		mask.transform.localPosition = Vector3.Lerp(topStartPos, hiddenPos, progress);
 		mask.transform.localScale = Vector3.Lerp(topStartScale, hiddenScale, progress);
 	}
