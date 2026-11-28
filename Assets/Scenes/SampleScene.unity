@@ -3849,6 +3849,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerFish
       objectReference: {fileID: 0}
+    - target: {fileID: 2819175607647015112, guid: b25cf685449082f4c99e97c2aca153de, type: 3}
+      propertyPath: m_Mass
+      value: 5.951737
+      objectReference: {fileID: 0}
     - target: {fileID: 3690514759523155851, guid: b25cf685449082f4c99e97c2aca153de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.47
@@ -3888,6 +3892,18 @@ PrefabInstance:
     - target: {fileID: 3690514759523155851, guid: b25cf685449082f4c99e97c2aca153de, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6912231613604397245, guid: b25cf685449082f4c99e97c2aca153de, type: 3}
+      propertyPath: _idleVariantDelay.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6912231613604397245, guid: b25cf685449082f4c99e97c2aca153de, type: 3}
+      propertyPath: _idleVariantDelay.y
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6912231613604397245, guid: b25cf685449082f4c99e97c2aca153de, type: 3}
+      propertyPath: _idleVariantFadeDuration
+      value: 0.1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
