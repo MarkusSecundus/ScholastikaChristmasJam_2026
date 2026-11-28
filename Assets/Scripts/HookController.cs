@@ -45,6 +45,7 @@ public class HookController : MonoBehaviour
 		[SerializeField] public Interval<int> SegmentCount;
 		[SerializeField] public Transform ContainerObject;
 		[SerializeField] public Rigidbody2D ChainRoot;
+		[SerializeField] public Transform ChainRootPosition;
 		[SerializeField] public Transform ConnectionPoint;
 		[SerializeField] public AnchoredJoint2D EndObjectPrototype;
 	}
@@ -62,7 +63,7 @@ public class HookController : MonoBehaviour
 
     void Start()
     {
-        var (end, endPos) = SpawnChain(Chain.Prototype, RandomHelpers.Rand.Next(Chain.SegmentCount), Chain.ContainerObject, Chain.ChainRoot, Chain.ChainRoot.position, Chain.ConnectionPoint.transform.position - Chain.Prototype.transform.position);
+        var (end, endPos) = SpawnChain(Chain.Prototype, RandomHelpers.Rand.Next(Chain.SegmentCount), Chain.ContainerObject, Chain.ChainRoot, Chain.ChainRootPosition.position, Chain.ConnectionPoint.transform.position - Chain.Prototype.transform.position);
         _lastSegment = end.GetComponent<AnchoredJoint2D>();
 		_tip = AddJointedObject(Chain.EndObjectPrototype, Chain.ContainerObject, end, endPos);
     }
