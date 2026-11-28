@@ -1,4 +1,7 @@
 using MarkusSecundus.Utils.Extensions;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -23,25 +26,63 @@ public class HookController : MonoBehaviour
         return (chainParent, currentPos);
     }
 
+    public static IEnumerable<AnchoredJoint2D> GetJointedChain(AnchoredJoint2D end)
+    {
+        for(AnchoredJoint2D current = end; ; )
+        {
+            AnchoredJoint2D next = end.connectedBody?.GetComponent<AnchoredJoint2D>();
+            if (!next) yield break;
+            yield return current;
+            current = next;
+        }
+    }
+
     [System.Serializable] struct ChainConfig
 	{
-		[SerializeField] public Joint2D Prototype;
+		[SerializeField] public AnchoredJoint2D Prototype;
 		[SerializeField] public int Count;
 		[SerializeField] public Transform ContainerObject;
 		[SerializeField] public Rigidbody2D ChainRoot;
 		[SerializeField] public Transform ConnectionPoint;
-		[SerializeField] public Joint2D EndObjectPrototype;
+		[SerializeField] public AnchoredJoint2D EndObjectPrototype;
 	}
     [SerializeField] ChainConfig Chain;
+
+    [System.Serializable] struct PullOutAnimationConfig
+    {
+        [SerializeField] public float Speed_SegmentsPerSecond;
+    }
+    [SerializeField] PullOutAnimationConfig PullOut;
+
+
+    AnchoredJoint2D _lastSegment;
 
     void Start()
     {
         var (end, endPos) = SpawnChain(Chain.Prototype, Chain.Count, Chain.ContainerObject, Chain.ChainRoot, Chain.ChainRoot.position, Chain.ConnectionPoint.transform.position - Chain.Prototype.transform.position);
+        _lastSegment = end.GetComponent<AnchoredJoint2D>();
         AddJointedObject(Chain.EndObjectPrototype, Chain.ContainerObject, end, endPos);
     }
 
-    void Update()
+    bool _isPullingOut = false;
+    public void DoPullOut()
     {
-        
+        if (_isPullingOut) { Debug.LogWarning("Pulling out more than once!", this); return; }
+
+        StartCoroutine(impl());
+        IEnumerator impl()
+		{
+			var segments = GetJointedChain(_lastSegment).Reverse().ToArray();
+			foreach(var segment in segments)
+            {
+                var segmentScript = segment.GetComponent<HookSegment>();
+                for(float progress = 0; progress <= 1.0f; progress += PullOut.Speed_SegmentsPerSecond)
+				{
+                    segmentScript.SetTotalProgress(progress);
+					yield return null;
+				}
+                Destroy(segment.gameObject);
+            }
+        }
     }
 }
