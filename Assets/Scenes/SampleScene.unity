@@ -918,7 +918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFishController
   _swimInterval_seconds: 0.3
-  _swimForce: 10
+  _swimForce: 25
   _swimForceCurve:
     serializedVersion: 2
     m_Curve:
@@ -943,7 +943,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  _nearDistance: 3
+  _nearDistance: 1
   _movementMode: 2
 --- !u!54 &1804821827
 Rigidbody:

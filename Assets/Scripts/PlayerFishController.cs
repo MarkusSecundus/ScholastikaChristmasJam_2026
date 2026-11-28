@@ -7,9 +7,7 @@ using UnityEngine;
 
 public class PlayerFishController : MonoBehaviour
 {
-    [SerializeField] float _swimInterval_seconds = 0.3f;
     [SerializeField] float _swimForce = 10f;
-    [SerializeField] AnimationCurve _swimForceCurve;
     [SerializeField] float _nearDistance;
     [SerializeField] ForceMode _movementMode;
 
@@ -28,7 +26,7 @@ public class PlayerFishController : MonoBehaviour
         var targetVelocity = targetPos - currentPos;
         var velNormalized = targetVelocity.normalized;
 
-        float swimForce = _swimForce * _swimForceCurve.Evaluate(Time.time.Mod(_swimInterval_seconds));
+        float swimForce = _swimForce;
 
         float targetRotation = Mathf.Atan2(velNormalized.y, velNormalized.x) * Mathf.Rad2Deg;
         Quaternion actualTargetRotation = Mathf.Abs(targetRotation) > 90.0f ? Quaternion.Euler(0, 180.0f, -targetRotation + 180.0f) : Quaternion.Euler(0, 0, targetRotation);
