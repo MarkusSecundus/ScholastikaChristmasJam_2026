@@ -2450,14 +2450,15 @@ MonoBehaviour:
   Chain:
     Prototype: {fileID: 821423132}
     SegmentCount:
-      Min: 0
-      Max: 0
+      Min: 3
+      Max: 8
     ContainerObject: {fileID: 1182017132}
     ChainRoot: {fileID: 1858168136}
+    ChainRootPosition: {fileID: 1858168135}
     ConnectionPoint: {fileID: 1455932150}
     EndObjectPrototype: {fileID: 1542815691}
   PullOut:
-    Speed_SegmentsPerSecond: 0
+    Speed_SegmentsPerSecond: 1
 --- !u!1 &1455932149
 GameObject:
   m_ObjectHideFlags: 0

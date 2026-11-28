@@ -47,7 +47,7 @@ public class PlayerFishController : MonoBehaviour
     private void Update()
     {
         float speed = _rb.linearVelocity.magnitude / _swimForce;
-        animator.SetFloat(SpeedParameter, speed);
+        animator.SetFloat(SpeedParameter, speed.Sqrt());
         Debug.Log($"Speed: {speed}");
         UpdateIdleVariant(speed);
     }
