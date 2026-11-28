@@ -41,7 +41,7 @@ public class PlayerFishController : MonoBehaviour
 
 		_rb.SteerToVelocity(transform.right.normalized * t * swimForce, float.MaxValue, _movementMode);
 
-		_rb.rotation = Quaternion.Slerp(_rb.rotation, actualTargetRotation, Time.deltaTime.Sqrt() * t);
+		_rb.rotation = Quaternion.Slerp(_rb.rotation, actualTargetRotation, Mathf.Pow(Time.deltaTime, 0.75f) * t);
         
     }
 }
