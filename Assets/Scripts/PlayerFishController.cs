@@ -11,6 +11,7 @@ public class PlayerFishController : MonoBehaviour
     [SerializeField] float _nearDistance;
     [SerializeField] AnimationCurve _nearDistanceFactor;
     [SerializeField] AnimationCurve _rotationSlerpFactor;
+    [SerializeField] Transform _fishMouthPoint;
 
     Rigidbody2D _rb;
 
@@ -27,10 +28,11 @@ public class PlayerFishController : MonoBehaviour
     void FixedUpdate()
     {
         var targetRay = Camera.main.ScreenPointToRay(Input.mousePosition);
-        var targetPos = targetRay.Intersect(new Plane(targetRay.direction, transform.position)).Value.With(z: transform.position.z);
-        var currentPos = transform.position;
-        var targetVelocity = targetPos - currentPos;
-        var velNormalized = targetVelocity.normalized;
+        var currentPos = _fishMouthPoint.position;
+        var targetPos = targetRay.Intersect(new Plane(targetRay.direction, currentPos)).Value.With(z: currentPos.z);
+
+        var targetVelocityRaw = targetPos - currentPos;
+        var velNormalized = targetVelocityRaw.normalized;
 
         float swimForce = _swimForce;
 
@@ -39,7 +41,6 @@ public class PlayerFishController : MonoBehaviour
 
         //Debug.Log($"velocity: {_rb.angularVelocity}, rb: {_rb.rotation}, transform: {transform.rotation.eulerAngles}, target: {targetRotation}");
 
-		var targetVelocityRaw = targetPos - transform.position;
 		var distance = targetVelocityRaw.Magnitude(out var targetVelocityNormalized);
 		float t = (distance < _nearDistance ? _nearDistanceFactor.Evaluate(distance / _nearDistance) : 1.0f);
 
