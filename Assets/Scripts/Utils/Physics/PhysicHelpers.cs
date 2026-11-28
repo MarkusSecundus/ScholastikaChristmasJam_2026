@@ -1,4 +1,5 @@
 using MarkusSecundus.Utils.Primitives;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -64,6 +65,15 @@ namespace MarkusSecundus.Utils.Physics
             var toApply = velocity - self.linearVelocity;
             toApply = Vector3.ClampMagnitude(toApply, maxDelta);
             self.AddForce(toApply, mode);
+        }
+
+        public static void SteerToPosition(this Rigidbody self, Vector3 targetPosition, float maxDelta = float.MaxValue, float dropoffRange = 1.0f, ForceMode mode = ForceMode.VelocityChange)
+        {
+            var targetVelocityRaw = targetPosition - self.position;
+            var distance = targetVelocityRaw.Magnitude(out var targetVelocityNormalized);
+            float t = (distance < dropoffRange ? (distance / dropoffRange).Sqr() : 1.0f) * maxDelta;
+
+             self.SteerToVelocity(targetVelocityNormalized * t, float.MaxValue, mode);
         }
 
         public static void SteerToVelocity(this Rigidbody2D self, Vector2 velocity, float maxDelta = float.MaxValue, ForceMode2D mode = ForceMode2D.Impulse)

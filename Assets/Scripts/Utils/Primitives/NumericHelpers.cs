@@ -123,5 +123,8 @@ namespace MarkusSecundus.Utils.Primitives
         public static int Sqr(this int x) => x * x;
         public static float Sqr(this float x) => x * x;
         public static double Sqr(this double x) => x * x;
-    }
+
+		public static float Sqrt(this float x) => Mathf.Sqrt(x);
+		public static double Sqrt(this double x) => System.Math.Sqrt(x);
+	}
 }
