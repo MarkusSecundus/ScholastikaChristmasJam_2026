@@ -1,4 +1,6 @@
 using MarkusSecundus.Utils.Extensions;
+using MarkusSecundus.Utils.Primitives;
+using MarkusSecundus.Utils.Randomness;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -40,7 +42,7 @@ public class HookController : MonoBehaviour
     [System.Serializable] struct ChainConfig
 	{
 		[SerializeField] public AnchoredJoint2D Prototype;
-		[SerializeField] public int Count;
+		[SerializeField] public Interval<int> SegmentCount;
 		[SerializeField] public Transform ContainerObject;
 		[SerializeField] public Rigidbody2D ChainRoot;
 		[SerializeField] public Transform ConnectionPoint;
@@ -60,7 +62,7 @@ public class HookController : MonoBehaviour
 
     void Start()
     {
-        var (end, endPos) = SpawnChain(Chain.Prototype, Chain.Count, Chain.ContainerObject, Chain.ChainRoot, Chain.ChainRoot.position, Chain.ConnectionPoint.transform.position - Chain.Prototype.transform.position);
+        var (end, endPos) = SpawnChain(Chain.Prototype, RandomHelpers.Rand.Next(Chain.SegmentCount), Chain.ContainerObject, Chain.ChainRoot, Chain.ChainRoot.position, Chain.ConnectionPoint.transform.position - Chain.Prototype.transform.position);
         _lastSegment = end.GetComponent<AnchoredJoint2D>();
 		_tip = AddJointedObject(Chain.EndObjectPrototype, Chain.ContainerObject, end, endPos);
     }
@@ -79,7 +81,8 @@ public class HookController : MonoBehaviour
             {
                 segment.connectedBody = Chain.ChainRoot;
                 segment.autoConfigureConnectedAnchor = false;
-                segment.connectedAnchor = Vector2.zero;
+                segment.connectedAnchor = Vector2.zero; // TODO: figure out why this has to be here!!!
+
                 var segmentScript = segment.GetComponent<HookSegment>();
                 for(float progress = 0; progress <= 1.0f; progress += PullOut.Speed_SegmentsPerSecond * Time.deltaTime)
 				{
