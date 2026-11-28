@@ -8,14 +8,14 @@ using UnityEngine;
 public class HookController : MonoBehaviour
 {
 
-    public static Joint2D AddJointedObject(Joint2D prototype, Transform containerObject, Rigidbody2D chainParent, Vector3 pos)
+    public static AnchoredJoint2D AddJointedObject(AnchoredJoint2D prototype, Transform containerObject, Rigidbody2D chainParent, Vector3 pos)
 	{
 		var newObj = prototype.InstantiatePrototype(containerObject, pos);
 		newObj.connectedBody = chainParent;
         return newObj;
 	}
 
-    public static (Rigidbody2D LastBody, Vector3 LastPosition) SpawnChain(Joint2D prototype, int count, Transform containerObject, Rigidbody2D chainRoot, Vector3 basePos, Vector3 offset)
+    public static (Rigidbody2D LastBody, Vector3 LastPosition) SpawnChain(AnchoredJoint2D prototype, int count, Transform containerObject, Rigidbody2D chainRoot, Vector3 basePos, Vector3 offset)
     {
         Rigidbody2D chainParent = chainRoot;
         Vector3 currentPos = basePos;
@@ -29,10 +29,10 @@ public class HookController : MonoBehaviour
     public static IEnumerable<AnchoredJoint2D> GetJointedChain(AnchoredJoint2D end)
     {
         for(AnchoredJoint2D current = end; ; )
-        {
-            AnchoredJoint2D next = end.connectedBody?.GetComponent<AnchoredJoint2D>();
+		{
+			yield return current;
+			AnchoredJoint2D next = current.connectedBody?.GetComponent<AnchoredJoint2D>();
             if (!next) yield break;
-            yield return current;
             current = next;
         }
     }
@@ -56,12 +56,13 @@ public class HookController : MonoBehaviour
 
 
     AnchoredJoint2D _lastSegment;
+    AnchoredJoint2D _tip;
 
     void Start()
     {
         var (end, endPos) = SpawnChain(Chain.Prototype, Chain.Count, Chain.ContainerObject, Chain.ChainRoot, Chain.ChainRoot.position, Chain.ConnectionPoint.transform.position - Chain.Prototype.transform.position);
         _lastSegment = end.GetComponent<AnchoredJoint2D>();
-        AddJointedObject(Chain.EndObjectPrototype, Chain.ContainerObject, end, endPos);
+		_tip = AddJointedObject(Chain.EndObjectPrototype, Chain.ContainerObject, end, endPos);
     }
 
     bool _isPullingOut = false;
@@ -73,16 +74,21 @@ public class HookController : MonoBehaviour
         IEnumerator impl()
 		{
 			var segments = GetJointedChain(_lastSegment).Reverse().ToArray();
+            
 			foreach(var segment in segments)
             {
+                segment.connectedBody = Chain.ChainRoot;
+                segment.autoConfigureConnectedAnchor = false;
+                segment.connectedAnchor = Vector2.zero;
                 var segmentScript = segment.GetComponent<HookSegment>();
-                for(float progress = 0; progress <= 1.0f; progress += PullOut.Speed_SegmentsPerSecond)
+                for(float progress = 0; progress <= 1.0f; progress += PullOut.Speed_SegmentsPerSecond * Time.deltaTime)
 				{
                     segmentScript.SetTotalProgress(progress);
 					yield return null;
 				}
                 Destroy(segment.gameObject);
             }
+            _tip.connectedBody = Chain.ChainRoot;
         }
     }
 }
