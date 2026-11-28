@@ -2,6 +2,7 @@ using MarkusSecundus.Utils.Geometry;
 using MarkusSecundus.Utils.Physics;
 using MarkusSecundus.Utils.Primitives;
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -12,8 +13,22 @@ public class PlayerFishController : MonoBehaviour
     [SerializeField] AnimationCurve _nearDistanceFactor;
     [SerializeField] AnimationCurve _rotationSlerpFactor;
     [SerializeField] Transform _fishMouthPoint;
+    [SerializeField] Animator animator;
+
+    [Header("Idle variants")]
+    [SerializeField] List<AnimationClip> _idleVariants = new List<AnimationClip>();
+    [SerializeField] AnimationClip _idleVariantPlaceholder;
+    [SerializeField] Vector2 _idleVariantDelay = new Vector2(4f, 10f);
+    [SerializeField] float _idleSpeedThreshold = 0.15f;
+    [SerializeField] float _idleVariantFadeDuration = 0.2f;
+
+    static readonly int SpeedParameter = Animator.StringToHash("Speed");
+    static readonly int IdleVariantState = Animator.StringToHash("Idle_Variant");
 
     Rigidbody2D _rb;
+    AnimatorOverrideController _overrideController;
+    AnimationClip _lastIdleVariant;
+    float _timeToIdleVariant;
 
     public void Feed(int value)
     {
@@ -23,6 +38,52 @@ public class PlayerFishController : MonoBehaviour
     void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
+
+        _overrideController = new AnimatorOverrideController(animator.runtimeAnimatorController);
+        animator.runtimeAnimatorController = _overrideController;
+        ScheduleIdleVariant();
+    }
+
+    private void Update()
+    {
+        float speed = _rb.linearVelocity.magnitude / _swimForce;
+        animator.SetFloat(SpeedParameter, speed);
+        Debug.Log($"Speed: {speed}");
+        UpdateIdleVariant(speed);
+    }
+
+    void UpdateIdleVariant(float speed)
+    {
+        if (speed > _idleSpeedThreshold || animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).shortNameHash == IdleVariantState)
+        {
+            ScheduleIdleVariant();
+            return;
+        }
+
+        _timeToIdleVariant -= Time.deltaTime;
+        if (_timeToIdleVariant > 0f || _idleVariants.Count == 0) return;
+
+        PlayRandomIdleVariant();
+        ScheduleIdleVariant();
+    }
+
+    void PlayRandomIdleVariant()
+    {
+        int index = UnityEngine.Random.Range(0, _idleVariants.Count);
+
+        if (_idleVariants.Count > 1 && _idleVariants[index] == _lastIdleVariant) index = (index + 1) % _idleVariants.Count;
+
+        var clip = _idleVariants[index];
+        if (clip == null) return;
+
+        _lastIdleVariant = clip;
+        if (_overrideController[_idleVariantPlaceholder] != clip) _overrideController[_idleVariantPlaceholder] = clip;
+        animator.CrossFadeInFixedTime(IdleVariantState, _idleVariantFadeDuration, 0);
+    }
+
+    void ScheduleIdleVariant()
+    {
+        _timeToIdleVariant = UnityEngine.Random.Range(_idleVariantDelay.x, _idleVariantDelay.y);
     }
 
     void FixedUpdate()
