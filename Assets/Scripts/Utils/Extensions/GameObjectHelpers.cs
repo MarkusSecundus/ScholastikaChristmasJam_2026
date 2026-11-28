@@ -62,6 +62,19 @@ namespace MarkusSecundus.Utils.Extensions
             return ret;
         }
 
+        public static T InstantiatePrototype<T>(this T self, Transform container, Vector3? position, Quaternion? rotation = null, Vector3? localScale = null)
+        where T: UnityEngine.Component
+        {
+			T ret = GameObject.Instantiate(self);
+            if(container) ret.transform.SetParent(container);
+            if (position != null) ret.transform.position = position.Value;
+            if (rotation != null) ret.transform.rotation = rotation.Value;
+            if (localScale != null) ret.transform.localScale = localScale.Value;
+
+            ret.gameObject.SetActive(true);
+
+            return ret;
+        }
 
         public static GameObject FindChildWithTag(this GameObject self, string tag)
         {

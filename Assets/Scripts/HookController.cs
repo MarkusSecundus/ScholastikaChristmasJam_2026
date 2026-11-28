@@ -7,11 +7,8 @@ public class HookController : MonoBehaviour
 
     public static Joint2D AddJointedObject(Joint2D prototype, Transform containerObject, Rigidbody2D chainParent, Vector3 pos)
 	{
-		var newObj = prototype.gameObject.InstantiateWithTransform().GetComponent<Joint2D>();
-		newObj.transform.SetParent(containerObject);
-		newObj.transform.position = pos;
+		var newObj = prototype.InstantiatePrototype(containerObject, pos);
 		newObj.connectedBody = chainParent;
-		newObj.gameObject.SetActive(true);
         return newObj;
 	}
 
@@ -26,17 +23,21 @@ public class HookController : MonoBehaviour
         return (chainParent, currentPos);
     }
 
-    [SerializeField] Joint2D prototype;
-    [SerializeField] int count;
-    [SerializeField] Transform containerObject;
-    [SerializeField] Rigidbody2D chainRoot;
-    [SerializeField] Transform connectionPoint;
-    [SerializeField] Joint2D endObjectPrototype;
+    [System.Serializable] struct ChainConfig
+	{
+		[SerializeField] public Joint2D Prototype;
+		[SerializeField] public int Count;
+		[SerializeField] public Transform ContainerObject;
+		[SerializeField] public Rigidbody2D ChainRoot;
+		[SerializeField] public Transform ConnectionPoint;
+		[SerializeField] public Joint2D EndObjectPrototype;
+	}
+    [SerializeField] ChainConfig Chain;
 
     void Start()
     {
-        var (end, endPos) = SpawnChain(prototype, count, containerObject, chainRoot, chainRoot.position, connectionPoint.transform.position - prototype.transform.position);
-        AddJointedObject(endObjectPrototype, containerObject, end, endPos);
+        var (end, endPos) = SpawnChain(Chain.Prototype, Chain.Count, Chain.ContainerObject, Chain.ChainRoot, Chain.ChainRoot.position, Chain.ConnectionPoint.transform.position - Chain.Prototype.transform.position);
+        AddJointedObject(Chain.EndObjectPrototype, Chain.ContainerObject, end, endPos);
     }
 
     void Update()

@@ -16,7 +16,7 @@ namespace MarkusSecundus.Utils.Behaviors.Automatization
         /// Range for the scale to be applied. X value will be used for Z as well to ensure symmetry
         /// </summary>
         public Interval<Vector3> Scale = new Interval<Vector3>(Vector3.one, Vector3.one);
-        public Vector3SerializableSwizzle ScaleSwizzle = new Vector3SerializableSwizzle { X = Vector3SerializableSwizzle.SwizzleOption.X, Y = Vector3SerializableSwizzle.SwizzleOption.Y, Z = Vector3SerializableSwizzle.SwizzleOption.X };
+        public Vector3SerializableSwizzle ScaleSwizzle = new Vector3SerializableSwizzle { X = Vector3SerializableSwizzle.SwizzleOption.KeepOriginal, Y = Vector3SerializableSwizzle.SwizzleOption.KeepOriginal, Z = Vector3SerializableSwizzle.SwizzleOption.KeepOriginal };
         /// <summary>
         /// Range for the rotation to be applied. Euler angles in degrees.
         /// </summary>

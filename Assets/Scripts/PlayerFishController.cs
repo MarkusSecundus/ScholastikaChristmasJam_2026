@@ -14,6 +14,11 @@ public class PlayerFishController : MonoBehaviour
 
     Rigidbody2D _rb;
 
+    public void Feed(int value)
+    {
+        Debug.Log($"Fed for {value}!", this);
+    }
+
     void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
@@ -32,7 +37,7 @@ public class PlayerFishController : MonoBehaviour
         float targetRotation = Mathf.Atan2(velNormalized.y, velNormalized.x) * Mathf.Rad2Deg;
         Quaternion actualTargetRotation = Mathf.Abs(targetRotation) > 90.0f ? Quaternion.Euler(0, 180.0f, -targetRotation + 180.0f) : Quaternion.Euler(0, 0, targetRotation);
 
-        Debug.Log($"velocity: {_rb.angularVelocity}, rb: {_rb.rotation}, transform: {transform.rotation.eulerAngles}, target: {targetRotation}");
+        //Debug.Log($"velocity: {_rb.angularVelocity}, rb: {_rb.rotation}, transform: {transform.rotation.eulerAngles}, target: {targetRotation}");
 
 		var targetVelocityRaw = targetPos - transform.position;
 		var distance = targetVelocityRaw.Magnitude(out var targetVelocityNormalized);
