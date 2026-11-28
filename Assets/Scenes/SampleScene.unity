@@ -590,6 +590,38 @@ Transform:
   - {fileID: 24334120}
   m_Father: {fileID: 1542815690}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &555016235
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 555016236}
+  m_Layer: 0
+  m_Name: props
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &555016236
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555016235}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 52.10271, y: -18.38606, z: 114.617}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1735230176}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &667868144
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,7 +759,7 @@ Transform:
   m_GameObject: {fileID: 757062156}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 1.19, y: -0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1310,7 +1342,7 @@ Transform:
   m_GameObject: {fileID: 1230251827}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.159, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1350,8 +1382,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.003443777, y: -0.349891}
-  m_Size: {x: 0.72453946, y: 0.5907279}
+  m_Offset: {x: 0.003443777, y: -0.11664026}
+  m_Size: {x: 0.7883606, y: 0.58007526}
   m_Direction: 1
 --- !u!114 &1230251830
 MonoBehaviour:
@@ -2604,12 +2636,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1735230174}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.6, y: -9.3, z: 94.617004}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -49.14271, y: 19.20606, z: -114.617}
+  m_LocalScale: {x: 0.3737, y: 0.3737, z: 0.3737}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 555016236}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1804821823
 GameObject:
@@ -2659,22 +2691,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFishController
   _swimForce: 7
-  _nearDistance: 1.8
+  _nearDistance: 2.8
   _nearDistanceFactor:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 0.6932363
-      outSlope: 0.6932363
+      inSlope: 0.3262299
+      outSlope: 0.3262299
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.13234183
+      outWeight: 0.10915074
     - serializedVersion: 3
-      time: 0.28838268
-      value: 0.38166353
+      time: 0.52204764
+      value: 0.32911
       inSlope: 2.2896621
       outSlope: 2.2896621
       tangentMode: 0
@@ -2684,11 +2716,11 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0.86891705
-      outSlope: 0.86891705
-      tangentMode: 34
+      inSlope: 0.5877705
+      outSlope: 0.5877705
+      tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
+      inWeight: 0.07982433
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
@@ -2699,33 +2731,34 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 1.9134693
-      outSlope: 1.9134693
+      inSlope: 2.9934616
+      outSlope: 2.9934616
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.3122884
-      value: 0.59755427
-      inSlope: 1.2493324
-      outSlope: 1.2493324
-      tangentMode: 34
+      time: 0.23123372
+      value: 0.6921893
+      inSlope: 1.468649
+      outSlope: 1.468649
+      tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.33333334
+      outWeight: 0.041980747
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0.5851955
-      outSlope: 0.5851955
-      tangentMode: 34
+      inSlope: 0.12844081
+      outSlope: 0.12844081
+      tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
+      inWeight: 0.05733314
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  _fishMouthPoint: {fileID: 1230251828}
 --- !u!50 &1804821827
 Rigidbody2D:
   serializedVersion: 5
@@ -3019,4 +3052,4 @@ SceneRoots:
   - {fileID: 327585788}
   - {fileID: 1000710828}
   - {fileID: 1065209651}
-  - {fileID: 1735230176}
+  - {fileID: 555016236}
