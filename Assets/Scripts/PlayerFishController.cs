@@ -15,6 +15,7 @@ public class PlayerFishController : MonoBehaviour
     [SerializeField] AnimationCurve _rotationSlerpFactor;
     [SerializeField] Transform _fishMouthPoint;
     [SerializeField] Animator animator;
+    [SerializeField] float seaHeight = 52f;
 
     [Header("Idle variants")]
     [SerializeField] List<AnimationClip> _idleVariants = new List<AnimationClip>();
@@ -91,6 +92,7 @@ public class PlayerFishController : MonoBehaviour
 
     void FixedUpdate()
     {
+
         var mouse = Mouse.current;
         if (mouse == null) return;
 
@@ -111,9 +113,17 @@ public class PlayerFishController : MonoBehaviour
 		var distance = targetVelocityRaw.Magnitude(out var targetVelocityNormalized);
 		float t = (distance < _nearDistance ? _nearDistanceFactor.Evaluate(distance / _nearDistance) : 1.0f);
 
-		_rb.SteerToVelocity(transform.right.xy().normalized * t * swimForce, float.MaxValue);
+		if (_rb.position.y <= seaHeight)
+		{
+			_rb.SteerToVelocity(transform.right.xy().normalized * t * swimForce, float.MaxValue);
+		}
 
         transform.rotation = Quaternion.Slerp(transform.rotation, actualTargetRotation, _rotationSlerpFactor.Evaluate(Time.deltaTime) * t);
         
     }
+
+	private void OnDrawGizmosSelected()
+	{
+        Gizmos.DrawRay(transform.position.With(y: seaHeight), Vector3.right*10f);
+	}
 }
