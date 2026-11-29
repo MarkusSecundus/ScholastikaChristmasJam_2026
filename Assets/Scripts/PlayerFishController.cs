@@ -39,7 +39,22 @@ public class PlayerFishController : MonoBehaviour
     [SerializeField] float ScaleGrowthCap = 3f;
     [SerializeField] UnityEvent _onGrow;
 
-    Vector3 _targetScale => _ogScale * (Mathf.Lerp(1f, ScaleGrowthCap, ((1f * _currentFedness) / GrowthThreshold).Clamp01()));
+    [Header("Big fish")]
+    [SerializeField] int _bigFishThreshold = 150;
+    [SerializeField] float _bigFishScale = 1.4f;
+    [SerializeField] float _draggingSwimFactor = 0.6f;
+    [SerializeField] GameObject _smallModel;
+    [SerializeField] GameObject _bigModel;
+    [SerializeField] AnimatorOverrideController _bigAnimatorOverride;
+    [SerializeField] List<AnimationClip> _bigIdleVariants = new List<AnimationClip>();
+    [SerializeField] UnityEvent _onBecomeBig;
+
+    public bool IsBig { get; private set; }
+    public bool IsDragging { get; set; }
+    public bool IsDead => _isDead;
+    public Vector2 MouthPosition => _fishMouthPoint.position;
+
+    Vector3 _targetScale => _ogScale * (Mathf.Lerp(1f, ScaleGrowthCap, ((1f * _currentFedness) / GrowthThreshold).Clamp01())) * (IsBig ? _bigFishScale : 1f);
     int _currentFedness = 0;
     public void Feed(int value)
     {
@@ -50,6 +65,32 @@ public class PlayerFishController : MonoBehaviour
         }
         _onGrow?.Invoke();
         Debug.Log($"Fed for {value}!", this);
+        if (!IsBig && _currentFedness >= Mathf.Min(_bigFishThreshold, GrowthThreshold)) BecomeBig();
+    }
+
+    void BecomeBig()
+    {
+        if (!_bigModel || !_bigAnimatorOverride)
+        {
+            Debug.LogWarning("Big fish is not set up - run Tools/Setup Big Fish.", this);
+            return;
+        }
+        IsBig = true;
+        _smallModel.SetActive(false);
+        _bigModel.SetActive(true);
+
+        // override controllers can't be nested, so copy the big fish clips over the shared base controller
+        var overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+        _bigAnimatorOverride.GetOverrides(overrides);
+        _overrideController = new AnimatorOverrideController(_bigAnimatorOverride.runtimeAnimatorController);
+        _overrideController.ApplyOverrides(overrides);
+        animator = _bigModel.GetComponent<Animator>();
+        animator.runtimeAnimatorController = _overrideController;
+
+        _idleVariants = _bigIdleVariants;
+        _lastIdleVariant = null;
+        ScheduleIdleVariant();
+        _onBecomeBig?.Invoke();
     }
 
     Vector3 _ogScale;
@@ -126,7 +167,7 @@ public class PlayerFishController : MonoBehaviour
         var targetVelocityRaw = targetPos - currentPos;
         var velNormalized = targetVelocityRaw.normalized;
 
-        float swimForce = _swimForce;
+        float swimForce = _swimForce * (IsDragging ? _draggingSwimFactor : 1f);
 
         float targetRotation = Mathf.Atan2(velNormalized.y, velNormalized.x) * Mathf.Rad2Deg;
         Quaternion actualTargetRotation = Mathf.Abs(targetRotation) > 90.0f ? Quaternion.Euler(0, 180.0f, -targetRotation + 180.0f) : Quaternion.Euler(0, 0, targetRotation);

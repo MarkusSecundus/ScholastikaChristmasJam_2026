@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BigFish_Animator
+  m_Controller: {fileID: 9100000, guid: 67727597454c9a14e8ccb3c2d4ad885b, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: -3671518017354962207, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+    m_OverrideClip: {fileID: 8717946396417518528, guid: 4e7181d1a5ba79447b440526c337be5a, type: 3}
+  - m_OriginalClip: {fileID: 6517714258327031822, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+    m_OverrideClip: {fileID: -8945691123924629249, guid: 4e7181d1a5ba79447b440526c337be5a, type: 3}
+  - m_OriginalClip: {fileID: -8986051741878886100, guid: 3f61eee15bf0ace4ba11331cb77dfa8e, type: 3}
+    m_OverrideClip: {fileID: -8086653819433946067, guid: 4e7181d1a5ba79447b440526c337be5a, type: 3}

@@ -13,7 +13,15 @@ public class HookDamagerController : MonoBehaviour
 		Debug.Log($"Hook {name} is colliding with {collision.gameObject}", this);
 		if (collision.gameObject.CompareTag("FishMouthDamager")) 
 		{
-			collision.GetComponentInParent<PlayerFishController>().DoDamage(GetComponentInParent<HookController>());
+			var fish = collision.GetComponentInParent<PlayerFishController>();
+			if (fish.IsBig)
+			{
+				// the big fish is too strong to be hooked - it takes the bait and drags the fisherman down
+				var fisherman = GetComponentInParent<FishermanController>();
+				if (fisherman) fisherman.TryGetCaught(fish, this);
+				return;
+			}
+			fish.DoDamage(GetComponentInParent<HookController>());
 		}
 	}
 

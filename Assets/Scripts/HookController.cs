@@ -70,6 +70,9 @@ public class HookController : MonoBehaviour
     }
 
     bool _isPullingOut = false;
+    public bool IsPullingOut => _isPullingOut;
+    public Rigidbody2D ChainRoot => Chain.ChainRoot;
+    public Transform ChainRootPosition => Chain.ChainRootPosition;
     public void DoPullOut() => DoPullOut(() => { });
     public void DoPullOut(System.Action onFinished)
     {
