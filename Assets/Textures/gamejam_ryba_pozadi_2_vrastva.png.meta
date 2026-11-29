@@ -103,12 +103,12 @@ TextureImporter:
       name: gamejam_ryba_pozadi_2_vrastva_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 3840
-        height: 2160
+        x: 68
+        y: 807
+        width: 1307
+        height: 820
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -121,11 +121,143 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: gamejam_ryba_pozadi_2_vrastva_1
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 1485
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4fd5fbb96523f84cb46ded1615e0dfb
+      internalID: -282621232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gamejam_ryba_pozadi_2_vrastva_2
+      rect:
+        serializedVersion: 2
+        x: 2022
+        y: 1045
+        width: 626
+        height: 585
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a2c86b4aed11e04aaec1181c0396b93
+      internalID: 1029351281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gamejam_ryba_pozadi_2_vrastva_3
+      rect:
+        serializedVersion: 2
+        x: 2853
+        y: 1015
+        width: 887
+        height: 957
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31527941e96f0344cb63cb980ae98339
+      internalID: 701348597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gamejam_ryba_pozadi_2_vrastva_4
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 1055
+        width: 253
+        height: 302
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4020f23065c91964b811409954844d97
+      internalID: -1918275208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gamejam_ryba_pozadi_2_vrastva_5
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 48
+        width: 1260
+        height: 530
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38a95f347ccb22c409110e3fde6c8eb0
+      internalID: 1928101853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gamejam_ryba_pozadi_2_vrastva_6
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 65
+        width: 1511
+        height: 673
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50c58cc671951fc4890355f277e5acf3
+      internalID: 1209875449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 45c470460dbdba948a5e9f39453d645d
     internalID: 0
     vertices: []
     indices: 
@@ -133,9 +265,17 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       gamejam_ryba_pozadi_2_vrastva_0: -2505632919726768077
+      gamejam_ryba_pozadi_2_vrastva_1: -282621232
+      gamejam_ryba_pozadi_2_vrastva_2: 1029351281
+      gamejam_ryba_pozadi_2_vrastva_3: 701348597
+      gamejam_ryba_pozadi_2_vrastva_4: -1918275208
+      gamejam_ryba_pozadi_2_vrastva_5: 1928101853
+      gamejam_ryba_pozadi_2_vrastva_6: 1209875449
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
