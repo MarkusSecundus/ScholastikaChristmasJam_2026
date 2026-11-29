@@ -50,11 +50,14 @@ public class FishermanController : MonoBehaviour
 
 	IEnumerator DragUnder(PlayerFishController fish, HookController hook, HookTipController tip, Vector2 bitePosition)
 	{
+		// feed everything at once - feeding piece by piece would stack one eating sound per piece
+		int baitValue = 0;
 		foreach (var food in tip.GetComponentsInChildren<FoodPiece>())
 		{
-			fish.Feed(food.Value);
+			baitValue += food.Value;
 			Destroy(food.gameObject);
 		}
+		if (baitValue > 0) fish.Feed(baitValue);
 
 		var tipBody = tip.GetComponent<Rigidbody2D>();
 		var boat = hook.ChainRoot;
