@@ -16,6 +16,7 @@ public class FishermanSpawner : MonoBehaviour
 	[SerializeField] Interval<float> spawnPeriod_seconds;
 	[SerializeField] FishermanController[] fishermen;
 	[SerializeField] Transform fishermenContainer;
+	[SerializeField] int maxFishermenCount = 10;
 	System.Random _rand = new System.Random();
 	private void Start()
 	{
@@ -28,6 +29,8 @@ public class FishermanSpawner : MonoBehaviour
 			{
 				float wait = _rand.Next(spawnPeriod_seconds);
 				yield return new WaitForSeconds(wait);
+				if (fishermenContainer.childCount >= maxFishermenCount)
+					continue;
 				var toSpawn = shuf.Next();
 				DoSpawn(toSpawn);
 			}
@@ -45,6 +48,13 @@ public class FishermanSpawner : MonoBehaviour
 				continue;
 			var fisherman = prototype.InstantiatePrototype(fishermenContainer, point);
 			IRandomizer.RandomizeAll(fisherman.gameObject, _rand);
+			return;
 		}
+		Debug.LogWarning("Too overcrowded - couldn't find where to place the fisherman!", this);
+	}
+
+	private void OnDrawGizmosSelected()
+	{
+		Gizmos.DrawWireSphere(transform.position, fishermanRadius);
 	}
 }
