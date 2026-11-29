@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerFishController : MonoBehaviour
 {
@@ -42,6 +43,8 @@ public class PlayerFishController : MonoBehaviour
         _overrideController = new AnimatorOverrideController(animator.runtimeAnimatorController);
         animator.runtimeAnimatorController = _overrideController;
         ScheduleIdleVariant();
+
+        if (Mouse.current == null) Debug.LogWarning("No mouse found by the Input System. Check Project Settings > Player > Active Input Handling.", this);
     }
 
     private void Update()
@@ -49,7 +52,7 @@ public class PlayerFishController : MonoBehaviour
         float speed = _rb.linearVelocity.magnitude / _swimForce;
         animator.SetFloat(SpeedParameter, speed.Sqrt());
         Debug.Log($"Speed: {speed}");
-        //UpdateIdleVariant(speed);
+        UpdateIdleVariant(speed);
     }
 
     void UpdateIdleVariant(float speed)
@@ -88,7 +91,10 @@ public class PlayerFishController : MonoBehaviour
 
     void FixedUpdate()
     {
-        var targetRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+        var mouse = Mouse.current;
+        if (mouse == null) return;
+
+        var targetRay = Camera.main.ScreenPointToRay(mouse.position.ReadValue());
         var currentPos = _fishMouthPoint.position;
         var targetPos = targetRay.Intersect(new Plane(targetRay.direction, currentPos)).Value.With(z: currentPos.z);
 
