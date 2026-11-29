@@ -239,7 +239,9 @@ MonoBehaviour:
     ChainRoot: {fileID: 379830982878121655}
     ChainRootPosition: {fileID: 2048223487893175797}
     ConnectionPoint: {fileID: 1359112237648365087}
-    EndObjectPrototype: {fileID: 869997026571286237}
+    EndObjectPrototypes:
+    - {fileID: 4788774256714890885, guid: b8e28a14d7bb75c4d8ed0f53257beca9, type: 3}
+    - {fileID: 33988304170021502, guid: 96461eb6b0766ca4d89263d7f9357a73, type: 3}
   PullOut:
     Speed_SegmentsPerSecond: 2
 --- !u!114 &2884535568345780709
@@ -907,16 +909,23 @@ PrefabInstance:
       propertyPath: m_Name
       value: HookObject
       objectReference: {fileID: 0}
+    - target: {fileID: 3429207886772264276, guid: b8e28a14d7bb75c4d8ed0f53257beca9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4788774256714890885, guid: b8e28a14d7bb75c4d8ed0f53257beca9, type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: 4.5700006
+      objectReference: {fileID: 0}
+    - target: {fileID: 4788774256714890885, guid: b8e28a14d7bb75c4d8ed0f53257beca9, type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: 25.079998
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b8e28a14d7bb75c4d8ed0f53257beca9, type: 3}
---- !u!233 &869997026571286237 stripped
-HingeJoint2D:
-  m_CorrespondingSourceObject: {fileID: 4788774256714890885, guid: b8e28a14d7bb75c4d8ed0f53257beca9, type: 3}
-  m_PrefabInstance: {fileID: 5649762980224288856}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6597094237686688017 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1579192536440545609, guid: b8e28a14d7bb75c4d8ed0f53257beca9, type: 3}

@@ -94,7 +94,7 @@ Transform:
   m_GameObject: {fileID: 468239008501299030}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.99, z: 0}
+  m_LocalPosition: {x: 0.514, y: -1.8340001, z: 0}
   m_LocalScale: {x: 1.2562362, y: 1.2562362, z: 1.2562362}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -321,7 +321,7 @@ Transform:
   m_GameObject: {fileID: 4640042995695144768}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.164, y: -1.546, z: 0}
+  m_LocalPosition: {x: 0.35, y: -1.39, z: 0}
   m_LocalScale: {x: 0.19273521, y: 0.19273521, z: 0.19273521}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -487,7 +487,7 @@ Transform:
   m_GameObject: {fileID: 4656930744139144853}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.589, y: -0.547, z: 0}
+  m_LocalPosition: {x: -0.638, y: -0.272, z: 0}
   m_LocalScale: {x: 0.60099, y: 0.60099, z: 0.60099}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -542,56 +542,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8989712437357135106}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &6479043208680942395
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1935300965880962250}
-  - component: {fileID: 1632214242379184659}
-  m_Layer: 0
-  m_Name: GameObject (2)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1935300965880962250
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6479043208680942395}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.738, y: 0.368, z: 0}
-  m_LocalScale: {x: 0.70117503, y: 0.70117503, z: 0.70117503}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3856538677296094754}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1632214242379184659
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6479043208680942395}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19f5d1a5de225894980b8c2ebef6797b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UtilAssembly::MarkusSecundus.Utils.Behaviors.Automatization.CirclePointsSupplier
-  Color: {r: 0, g: 0, b: 0, a: 1}
-  ShouldDrawTheGizmo: 1
-  MinAngle: 0
-  MaxAngle: 360
-  Segments: 8
-  TryToFitNavMesh: 0
 --- !u!1 &7074910524640012967
 GameObject:
   m_ObjectHideFlags: 0
@@ -811,7 +761,6 @@ Transform:
   m_Children:
   - {fileID: 6201159297202524443}
   - {fileID: 7621767524307618814}
-  - {fileID: 1935300965880962250}
   m_Father: {fileID: 8989712437357135106}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5000043160288837201
@@ -829,7 +778,6 @@ MonoBehaviour:
   Values:
   - {fileID: 5090467374680439831}
   - {fileID: 5699812083260030597}
-  - {fileID: 1632214242379184659}
 --- !u!1 &7734947416465019571
 GameObject:
   m_ObjectHideFlags: 0
