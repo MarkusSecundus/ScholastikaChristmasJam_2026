@@ -110,7 +110,11 @@ public class PlayerFishController : MonoBehaviour
 
     void FixedUpdate()
 	{
-		if (_isDead) return;
+		if (_isDead)
+        {
+            _rb.gravityScale = 0f;
+            return;
+        }
 
 		var mouse = Mouse.current;
         if (mouse == null) return;

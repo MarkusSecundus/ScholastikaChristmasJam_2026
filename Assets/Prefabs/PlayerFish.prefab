@@ -207,8 +207,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5.47, y: 17.83, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.69, y: 0.69, z: 0.69}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7188235552134351814}
   - {fileID: 6882351127292994183}
@@ -304,8 +304,8 @@ MonoBehaviour:
   _idleVariantDelay: {x: 4, y: 10}
   _idleSpeedThreshold: 0.15
   _idleVariantFadeDuration: 0.2
-  GrowthThreshold: 10
-  ScaleGrowthCap: 3
+  GrowthThreshold: 600
+  ScaleGrowthCap: 2.5
   _onGrow:
     m_PersistentCalls:
       m_Calls: []
@@ -314,7 +314,7 @@ MonoBehaviour:
   damageEffectStart_seconds: 0.2
   damageEffectStay_seconds: 0.3
   damageEffectEnd_seconds: 1
-  _deathImage: {fileID: 0}
+  _deathImage: {fileID: 5838917716875317443}
   _onDamaged:
     m_PersistentCalls:
       m_Calls: []
