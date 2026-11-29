@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class PlayerFishController : MonoBehaviour
@@ -34,13 +35,27 @@ public class PlayerFishController : MonoBehaviour
     AnimationClip _lastIdleVariant;
     float _timeToIdleVariant;
 
+    [SerializeField] int GrowthThreshold = 10;
+    [SerializeField] float ScaleGrowthCap = 3f;
+    [SerializeField] UnityEvent _onGrow;
+
+    Vector3 _targetScale => _ogScale * (Mathf.Lerp(1f, ScaleGrowthCap, ((1f * _currentFedness) / GrowthThreshold).Clamp01()));
+    int _currentFedness = 0;
     public void Feed(int value)
     {
+        _currentFedness += value;
+        if(_currentFedness >= GrowthThreshold)
+        {
+            _currentFedness = GrowthThreshold;
+        }
+        _onGrow?.Invoke();
         Debug.Log($"Fed for {value}!", this);
     }
 
+    Vector3 _ogScale;
     void Start()
     {
+        _ogScale = transform.localScale;
         _rb = GetComponent<Rigidbody2D>();
 
         _overrideController = new AnimatorOverrideController(animator.runtimeAnimatorController);
@@ -53,6 +68,7 @@ public class PlayerFishController : MonoBehaviour
 
     private void Update()
     {
+        transform.localScale = Vector3.Lerp(transform.localScale, _targetScale, Time.deltaTime.Sqrt());
         float speed = _rb.linearVelocity.magnitude / _swimForce;
         animator.SetFloat(SpeedParameter, speed.Sqrt());
         UpdateIdleVariant(speed);
@@ -93,9 +109,10 @@ public class PlayerFishController : MonoBehaviour
     }
 
     void FixedUpdate()
-    {
+	{
+		if (_isDead) return;
 
-        var mouse = Mouse.current;
+		var mouse = Mouse.current;
         if (mouse == null) return;
 
         var targetRay = Camera.main.ScreenPointToRay(mouse.position.ReadValue());
@@ -133,6 +150,7 @@ public class PlayerFishController : MonoBehaviour
     [SerializeField] float _timeBetweenDamageInstances_seconds = 1.0f;
     public void DoDamage(Component culprit)
     {
+        if (_isDead) return;
         double deathWindowEnd = _lastDamagedTimestamp + _timeBetweenDamageInstances_seconds;
 		_lastDamagedTimestamp = Time.timeSinceLevelLoadAsDouble;
          
@@ -149,20 +167,22 @@ public class PlayerFishController : MonoBehaviour
 
     }
 
-    void DoDie()
-    {
-		DamagedEffect();
-	}
 
     bool _isDamagedEffectInProgress = false;
     [SerializeField] FadeEffect _damagedImage;
     [SerializeField] float damageEffectStart_seconds = 1f;
     [SerializeField] float damageEffectStay_seconds = 2f;
     [SerializeField] float damageEffectEnd_seconds = 1.5f;
-    void DamagedEffect()
+	[SerializeField] FadeEffect _deathImage;
+
+    [SerializeField] UnityEvent _onDamaged;
+    [SerializeField] UnityEvent _onDeath;
+
+	void DamagedEffect()
     {
         if (_isDamagedEffectInProgress) return;
         _isDamagedEffectInProgress = true;
+        _onDamaged?.Invoke();
         _damagedImage.FadeIn(() => {
             this.InvokeWithDelay(() =>
             {
@@ -173,5 +193,12 @@ public class PlayerFishController : MonoBehaviour
             }, damageEffectStay_seconds);
         }, damageEffectStart_seconds);
     }
-
+    bool _isDead = false;
+	void DoDie()
+	{
+        if (_isDead) return;
+        _isDead = true;
+        _onDeath?.Invoke();
+        _deathImage.FadeIn();
+	}
 }
