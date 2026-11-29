@@ -48,6 +48,7 @@ public class PlayerFishController : MonoBehaviour
         if (Mouse.current == null) Debug.LogWarning("No mouse found by the Input System. Check Project Settings > Player > Active Input Handling.", this);
     }
 
+
     private void Update()
     {
         float speed = _rb.linearVelocity.magnitude / _swimForce;
@@ -126,4 +127,33 @@ public class PlayerFishController : MonoBehaviour
 	{
         Gizmos.DrawRay(transform.position.With(y: seaHeight), Vector3.right*10f);
 	}
+
+    double _lastDamagedTimestamp = float.NegativeInfinity;
+    [SerializeField] float _timeBetweenDamageInstances_seconds = 1.0f;
+    public void DoDamage()
+    {
+        double deathWindowEnd = _lastDamagedTimestamp + _timeBetweenDamageInstances_seconds;
+		_lastDamagedTimestamp = Time.timeSinceLevelLoadAsDouble;
+
+		if (Time.timeSinceLevelLoadAsDouble < deathWindowEnd)
+        {
+            DoDie();
+        }
+        else
+        {
+            DamagedEffect();
+		}
+
+    }
+
+    void DoDie()
+    {
+
+    }
+
+    void DamagedEffect()
+    {
+
+    }
+
 }

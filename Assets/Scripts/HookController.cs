@@ -47,7 +47,7 @@ public class HookController : MonoBehaviour
 		[SerializeField] public Rigidbody2D ChainRoot;
 		[SerializeField] public Transform ChainRootPosition;
 		[SerializeField] public Transform ConnectionPoint;
-		[SerializeField] public AnchoredJoint2D EndObjectPrototype;
+		[SerializeField] public AnchoredJoint2D[] EndObjectPrototypes;
 	}
     [SerializeField] ChainConfig Chain;
 
@@ -65,7 +65,8 @@ public class HookController : MonoBehaviour
     {
         var (end, endPos) = SpawnChain(Chain.Prototype, RandomHelpers.Rand.Next(Chain.SegmentCount), Chain.ContainerObject, Chain.ChainRoot, Chain.ChainRootPosition.position, Chain.ConnectionPoint.transform.position - Chain.Prototype.transform.position);
         _lastSegment = end.GetComponent<AnchoredJoint2D>();
-		_tip = AddJointedObject(Chain.EndObjectPrototype, Chain.ContainerObject, end, endPos);
+        var endHook = Chain.EndObjectPrototypes.Choice(RandomHelpers.Rand);
+		_tip = AddJointedObject(endHook, Chain.ContainerObject, end, endPos);
     }
 
     bool _isPullingOut = false;
