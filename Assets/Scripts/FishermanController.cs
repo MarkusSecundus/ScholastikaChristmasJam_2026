@@ -33,7 +33,7 @@ public class FishermanController : MonoBehaviour
 		var hook = GetComponentInChildren<HookController>();
 		hook.DoPullOut(() =>
 		{
-			_fade.FadeOut(() => {
+			_fade.FadeOutRenderer(() => {
 				Destroy(gameObject);
 			}, 2f);
 		});

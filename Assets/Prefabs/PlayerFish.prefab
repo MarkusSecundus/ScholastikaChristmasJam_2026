@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3690514759523155851}
   - component: {fileID: 6912231613604397245}
   - component: {fileID: 2819175607647015112}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PlayerFish
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -117,6 +117,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   _fishMouthPoint: {fileID: 7191271809130869038}
   animator: {fileID: 4117053340050373793}
+  seaHeight: 30
   _idleVariants:
   - {fileID: -3671518017354962207, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
   _idleVariantPlaceholder: {fileID: -3671518017354962207, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
@@ -161,7 +162,7 @@ GameObject:
   - component: {fileID: 7191271809130869038}
   - component: {fileID: 6384028721316210256}
   - component: {fileID: 5622243399454097338}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Mouth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -241,7 +242,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6882351127292994183}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: CameraPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -272,7 +273,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7188235552134351814}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -356,9 +357,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: -7029948723529949830, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -6804224529849698862, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -4388680750337458582, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -1689137151616660966, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -1064508603313070009, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
       propertyPath: m_Name
       value: ryba_animated
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1160272932807521224, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1790183945725220954, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
       propertyPath: m_Controller
@@ -367,6 +400,14 @@ PrefabInstance:
     - target: {fileID: 5866666021909216657, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905609870639353253, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7036213049465896255, guid: 79b8962caaae18b468f86559cf536b46, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
