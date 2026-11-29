@@ -69,7 +69,8 @@ public class HookController : MonoBehaviour
     }
 
     bool _isPullingOut = false;
-    public void DoPullOut()
+    public void DoPullOut() => DoPullOut(() => { });
+    public void DoPullOut(System.Action onFinished)
     {
         if (_isPullingOut) { Debug.LogWarning("Pulling out more than once!", this); return; }
 
@@ -93,6 +94,7 @@ public class HookController : MonoBehaviour
                 Destroy(segment.gameObject);
             }
             _tip.connectedBody = Chain.ChainRoot;
+            onFinished?.Invoke();
         }
     }
 }

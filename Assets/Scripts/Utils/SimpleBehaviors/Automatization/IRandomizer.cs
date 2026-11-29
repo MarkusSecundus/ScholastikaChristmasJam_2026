@@ -20,5 +20,20 @@ namespace MarkusSecundus.Utils.Behaviors.Automatization
             foreach (var child in root.GetComponentsInChildren<IRandomizer>(includeInactive))
                 child.Randomize(random);
         }
+
+        public static void RandomizeAllDepthFirstOrder(GameObject root, System.Random random, bool includeInactive = true)
+		{
+            if (!includeInactive && !root.activeInHierarchy) 
+                return;
+
+            foreach(Transform child in root.transform)
+            {
+                RandomizeAllDepthFirstOrder(child.gameObject, random);
+            }
+			foreach (IRandomizer randomizable in root.GetComponents<IRandomizer>())
+			{
+				randomizable.Randomize(random);
+			}
+		}
     }
 }
