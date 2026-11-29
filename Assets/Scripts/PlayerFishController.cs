@@ -1,3 +1,5 @@
+using MarkusSecundus.Utils.Behaviors.Cosmetics;
+using MarkusSecundus.Utils.Extensions;
 using MarkusSecundus.Utils.Geometry;
 using MarkusSecundus.Utils.Physics;
 using MarkusSecundus.Utils.Primitives;
@@ -53,7 +55,6 @@ public class PlayerFishController : MonoBehaviour
     {
         float speed = _rb.linearVelocity.magnitude / _swimForce;
         animator.SetFloat(SpeedParameter, speed.Sqrt());
-        Debug.Log($"Speed: {speed}");
         UpdateIdleVariant(speed);
     }
 
@@ -130,10 +131,12 @@ public class PlayerFishController : MonoBehaviour
 
     double _lastDamagedTimestamp = float.NegativeInfinity;
     [SerializeField] float _timeBetweenDamageInstances_seconds = 1.0f;
-    public void DoDamage()
+    public void DoDamage(Component culprit)
     {
         double deathWindowEnd = _lastDamagedTimestamp + _timeBetweenDamageInstances_seconds;
 		_lastDamagedTimestamp = Time.timeSinceLevelLoadAsDouble;
+         
+        Debug.Log($"Damaged by {culprit}!", this);
 
 		if (Time.timeSinceLevelLoadAsDouble < deathWindowEnd)
         {
@@ -148,12 +151,27 @@ public class PlayerFishController : MonoBehaviour
 
     void DoDie()
     {
+		DamagedEffect();
+	}
 
-    }
-
+    bool _isDamagedEffectInProgress = false;
+    [SerializeField] FadeEffect _damagedImage;
+    [SerializeField] float damageEffectStart_seconds = 1f;
+    [SerializeField] float damageEffectStay_seconds = 2f;
+    [SerializeField] float damageEffectEnd_seconds = 1.5f;
     void DamagedEffect()
     {
-
+        if (_isDamagedEffectInProgress) return;
+        _isDamagedEffectInProgress = true;
+        _damagedImage.FadeIn(() => {
+            this.InvokeWithDelay(() =>
+            {
+                _damagedImage.FadeOut(() =>
+                {
+                    _isDamagedEffectInProgress = false;
+                }, damageEffectEnd_seconds);
+            }, damageEffectStay_seconds);
+        }, damageEffectStart_seconds);
     }
 
 }

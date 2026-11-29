@@ -60,6 +60,7 @@ GameObject:
   m_Component:
   - component: {fileID: 12621172724482484}
   - component: {fileID: 857539558208606051}
+  - component: {fileID: 1112943828684777264}
   m_Layer: 0
   m_Name: Damager (3)
   m_TagString: HookTip
@@ -119,6 +120,18 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.78, y: 1.79}
   m_Direction: 0
+--- !u!114 &1112943828684777264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7085748827775498561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf4943bb484c6664191e1eed040a0820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HookDamagerController
 --- !u!1001 &4759712161806470395
 PrefabInstance:
   m_ObjectHideFlags: 0

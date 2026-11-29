@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5062815128255975949}
   - component: {fileID: 866141189489451589}
-  m_Layer: 0
+  - component: {fileID: 7914104461569296666}
+  m_Layer: 10
   m_Name: Damager
   m_TagString: HookTip
   m_Icon: {fileID: 0}
@@ -69,6 +70,18 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.61, y: 2.31}
   m_Direction: 0
+--- !u!114 &7914104461569296666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197886479303852079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf4943bb484c6664191e1eed040a0820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HookDamagerController
 --- !u!1 &468239008501299030
 GameObject:
   m_ObjectHideFlags: 0
@@ -113,7 +126,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6196950460359322352}
   - component: {fileID: 693880737556649306}
-  m_Layer: 0
+  - component: {fileID: 3623401737590606466}
+  m_Layer: 10
   m_Name: Damager (2)
   m_TagString: HookTip
   m_Icon: {fileID: 0}
@@ -172,6 +186,18 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.78, y: 3.43}
   m_Direction: 0
+--- !u!114 &3623401737590606466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494814904967821010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf4943bb484c6664191e1eed040a0820, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HookDamagerController
 --- !u!1 &3429207886772264276
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,7 +331,7 @@ GameObject:
   - component: {fileID: 8172956181882982969}
   - component: {fileID: 1617744324454197534}
   - component: {fileID: 6201589543548683151}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: gamejam_rybar_hook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -557,7 +583,7 @@ GameObject:
   - component: {fileID: 6881954520543542648}
   - component: {fileID: 453195322545903614}
   - component: {fileID: 5011117831873011323}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FoodPrototype
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -838,7 +864,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8771241514737756190}
   - component: {fileID: 8933857820524742484}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}

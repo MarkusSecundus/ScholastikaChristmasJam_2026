@@ -20,4 +20,5 @@ public class HookTipController : MonoBehaviour, IRandomizer
 			FoodPiece newPiece = _foodPrototype.InstantiatePrototype(_foodContainer, point);
 		}
 	}
+
 }

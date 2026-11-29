@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - HookTip
+  - FishMouthDamager
   layers:
   - Default
   - TransparentFX
@@ -15,8 +16,8 @@ TagManager:
   - Fisherman
   - Fih
   - HookSegments
-  - 
-  - 
+  - Food
+  - Hook
   - 
   - 
   - 
